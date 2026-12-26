@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ArnabX Cloud Studio</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:#090d16;color:#f1f5f9;padding:1.5rem;max-width:1100px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;margin-top:1.5rem}.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:1.5rem}h2{color:#38bdf8;margin-bottom:0.8rem}input,textarea,button{width:100%;padding:0.7rem;margin-top:0.6rem;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff}button{background:#0284c7;border:none;font-weight:bold;cursor:pointer}li{padding:0.6rem;background:#090d16;border-radius:6px;margin-top:0.5rem;display:flex;justify-content:space-between}</style>
+</head>
+<body>
+  <h1>☁️ ArnabX Cloud Studio</h1><p style="color:#94a3b8">Full-Stack Multi-Service Monorepo (Frontend + Python API + CLI)</p>
+  <div class="grid">
+    <div class="card"><h2>📋 Sprint Tasks</h2><input id="ti" placeholder="New task..."><button onclick="addT()">Add</button><ul id="tl"></ul></div>
+    <div class="card"><h2>🔗 Link Shortener</h2><input id="si" placeholder="Alias"><input id="ui" placeholder="URL"><button onclick="addL()">Shorten</button><ul id="ll"></ul></div>
+    <div class="card"><h2>📝 Cloud Scratchpad</h2><textarea id="nb" rows="6" oninput="localStorage.setItem('cs_n',this.value)"></textarea></div>
+  </div>
+  <script>
+    let s=JSON.parse(localStorage.getItem('cs_d')||'{"t":[{"n":"Setup Monorepo"}],"l":[]}');nb.value=localStorage.getItem('cs_n')||'';
+    function r(){localStorage.setItem('cs_d',JSON.stringify(s));tl.innerHTML=s.t.map((x,i)=>`<li><span>${x.n}</span><b onclick="s.t.splice(${i},1);r()">✕</b></li>`).join('');ll.innerHTML=s.l.map(x=>`<li><span>/go/${x.c}</span><span>${x.u.slice(0,20)}</span></li>`).join('');}
+    function addT(){if(ti.value){s.t.push({n:ti.value});ti.value='';r();}}
+    function addL(){if(si.value&&ui.value){s.l.push({c:si.value,u:ui.value});si.value='';ui.value='';r();}}r();
+  </script>
+</body></html>
