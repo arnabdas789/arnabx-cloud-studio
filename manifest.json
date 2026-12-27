@@ -1,0 +1,9 @@
+{
+  "name": "ArnabX Cloud Studio",
+  "short_name": "Cloud Studio",
+  "description": "Full-Stack Multi-Service SaaS & API Workspace",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#38bdf8"
+}
